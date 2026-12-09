@@ -33,7 +33,7 @@
 #define BLINK_LEDS TRUE
 
 #define LUMOISITY_PORT 0
-#define LUMOISITY_PIN 7
+#define LUMOISITY_PIN 6
 
 // one of this boards
 // #define HAL_BOARD_TARGET

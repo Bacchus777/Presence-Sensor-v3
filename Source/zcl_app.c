@@ -241,8 +241,11 @@ void SerialApp_CallBack(uint8 port, uint8 event)   // Receive data will trigger
           zclApp_Distance = (uint16)(response[16 + startBit] * 0x100) + (uint16)response[15 + startBit];
           LREP("zclApp_Distance = %d\r\n", zclApp_Distance);
 
+#ifdef GL
+          zclApp_IlluminanceSensor_MeasuredValue = (uint32)(adcReadSampled(LUMOISITY_PIN, HAL_ADC_RESOLUTION_14, HAL_ADC_REF_AVDD, 5) * 5);
+#else
           zclApp_IlluminanceSensor_MeasuredValue = (uint32)((response[37 + startBit]) * 155);
-          
+#endif          
           switch (response[8 + startBit]) {
           case 0x00: 
             zclApp_TargetType = TARGET_NONE;
@@ -714,6 +717,5 @@ static void EnableEngMode(void)
   HalUARTWrite(HLK_PORT, engMode, sizeof(engMode) / sizeof(engMode[0])); 
   user_delay_ms(200);
   HalUARTWrite(HLK_PORT, stopConfig, sizeof(stopConfig) / sizeof(stopConfig[0])); 
-//  osal_stop_timerEx(zclApp_TaskID, APP_ENABLE_ENG_EVT);
-//  osal_clear_event(zclApp_TaskID, APP_ENABLE_ENG_EVT);
 }
+
